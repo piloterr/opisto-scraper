@@ -8,15 +8,15 @@
 
 The **Piloterr Opisto Scraper API** lets you extract public data from Opisto as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Opisto Product API** — Extract one Opisto used part from its URL or id: price, references, donor vehicle, seller and shipping.
+- **Opisto Product API** — Extract one Opisto used part from its URL or id.
 - **Opisto Search API** — Search Opisto used auto parts by keyword or search URL.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Opisto Product API](#opisto-product-api) | `/v2/opisto/product` | 1 | Extract one Opisto used part from its URL or id |
-| [Opisto Search API](#opisto-search-api) | `/v2/opisto/search` | 1 | Search Opisto used auto parts by keyword or search URL. Returns the product id, price, brand, seller, shipping and pagination. |
+| [Opisto Product API](#opisto-product-api) | `/v2/opisto/product` | 1 | Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy. |
+| [Opisto Search API](#opisto-search-api) | `/v2/opisto/search` | 1 | Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Opisto Product API
 
-Extract one Opisto used part from its URL or id: price, references, donor vehicle, seller and shipping.
+Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy.
 
 `GET | POST https://api.piloterr.com/v2/opisto/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -245,11 +245,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `vehicle.range` | string |  |
 | `vehicle.finish` | string |  |
 | `vehicle.gearbox` | string |  |
-| `vehicle.mileage` | object |  |
+| `vehicle.mileage` | null |  |
 
 ## Opisto Search API
 
-Search Opisto used auto parts by keyword or search URL. Returns the product id, price, brand, seller, shipping and pagination.
+Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy.
 
 `GET | POST https://api.piloterr.com/v2/opisto/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -400,7 +400,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].brand` | string |  |
-| `results[].color` | object |  |
+| `results[].color` | null |  |
 | `results[].image` | string |  |
 | `results[].price` | number |  |
 | `results[].title` | string |  |
@@ -414,10 +414,10 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].price_ex_vat` | number |  |
 | `results[].shipping_cost` | number |  |
 | `results[].warranty_months` | integer |  |
-| `results[].discount_percentage` | object |  |
+| `results[].discount_percentage` | null |  |
 | `results[].shipping_delay_days` | integer |  |
 | `pagination` | object |  |
-| `pagination.next` | object |  |
+| `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
