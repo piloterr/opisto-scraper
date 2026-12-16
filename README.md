@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Opisto Product API](#opisto-product-api) | `/v2/opisto/product` | 1 | Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy. |
-| [Opisto Search API](#opisto-search-api) | `/v2/opisto/search` | 1 | Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy. |
+| [Opisto Product API](#opisto-product-api) | `/v2/opisto/product` | 100 | Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy. |
+| [Opisto Search API](#opisto-search-api) | `/v2/opisto/search` | 100 | Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy.
 
-`GET | POST https://api.piloterr.com/v2/opisto/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/opisto/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -251,7 +251,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy.
 
-`GET | POST https://api.piloterr.com/v2/opisto/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/opisto/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -464,7 +464,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/opisto/product` **1**, `/v2/opisto/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/opisto/product` **100**, `/v2/opisto/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Opisto API return?
 
