@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c',
+    'query' => 'https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/opisto/product?' . $params);

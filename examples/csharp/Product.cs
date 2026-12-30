@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c");
+    "query=" + Uri.EscapeDataString("https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/opisto/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

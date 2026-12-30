@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c")
+	params.Set("query", "https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/opisto/product?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

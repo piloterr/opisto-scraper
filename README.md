@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Opisto Scraper API by Piloterr – scrape Opisto data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opisto-scraper"><img src="images/banner.png" alt="Opisto Scraper API by Piloterr – scrape Opisto data as JSON" width="100%"></a>
 </p>
 
 # Opisto Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=opisto-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Opisto Scraper API** lets you extract public data from Opisto as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Opisto Product API** — Extract one Opisto used part from its URL or id.
-- **Opisto Search API** — Search Opisto used auto parts by keyword or search URL.
+- **Opisto Product API** — Get one used car part from Opisto by URL or id: price, references, donor vehicle, seller, shipping and photos, to check a part before buying it.
+- **Opisto Search API** — Search used car parts on Opisto by keyword, reference or search URL: price, donor vehicle, references, seller and shipping, with pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Opisto Product API](#opisto-product-api) | `/v2/opisto/product` | 100 | Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy. |
-| [Opisto Search API](#opisto-search-api) | `/v2/opisto/search` | 100 | Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy. |
+| [Opisto Product API](#opisto-product-api) | `/v2/opisto/product` | 100 | Get one used car part from Opisto by URL or id |
+| [Opisto Search API](#opisto-search-api) | `/v2/opisto/search` | 100 | Search used car parts on Opisto by keyword, reference or search URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=opisto-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Opisto Product API
 
-Extract one Opisto used part from its URL or id. Omitting region opens the French page. Pass es or it to open the same id on Spain or Italy.
+Get one used car part from Opisto by URL or id: price, references, donor vehicle, seller, shipping and photos, to check a part before buying it.
 
 `GET | POST https://api.piloterr.com/v2/opisto/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,9 +55,9 @@ Extract one Opisto used part from its URL or id. Omitting region opens the Frenc
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Product URL or a numeric Opisto id. A search URL returns `400`. A bare id uses `region` (default `fr`). |
-| `region` | string | — | Storefront when `query` is a bare id: `fr` (default), `es` or `it`. Ignored when `query` is a URL. Any other value returns `400`. |
-| `return_page_source` | boolean | — | When `true`, returns `{ "result": "<html>" }` instead of the parsed JSON. Default `false`. |
+| `query` | string | ✅ | Product URL from opisto.fr or opisto.com, or a numeric Opisto id. A search URL returns 400. A bare id uses region. |
+| `region` | string | — | Storefront used when query is a bare id: fr (default), es or it. Ignored when query is a URL. Any other value returns 400 with a bare id. |
+| `return_page_source` | boolean | — | When true, returns the raw HTML of the page in result instead of the parsed fields. Default false. |
 
 ### Python example
 
@@ -70,7 +70,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/opisto/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c",
+        "query": "https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018",
     },
     timeout=120,
 )
@@ -109,32 +109,32 @@ type OpistoProduct = {
     range?: string;
     finish?: string;
     gearbox?: string;
-    mileage?: unknown;
+    mileage?: number;
     engine_cc?: number;
-    color_code?: unknown;
+    color_code?: string;
     engine_code?: string;
     horse_power?: number;
     gearbox_code?: string;
-    first_registration?: unknown;
+    first_registration?: string;
   };
   category?: string;
   currency?: string;
   in_stock?: boolean;
   quantity?: number;
   condition?: number;
-  description?: string;
+  description?: unknown;
   price_ex_vat?: number;
   shipping_cost?: number;
   warranty_months?: number;
-  compare_at_price?: unknown;
-  manufacturer_price?: unknown;
-  discount_percentage?: unknown;
+  compare_at_price?: number;
+  manufacturer_price?: number;
+  discount_percentage?: number;
   shipping_delay_days?: number;
   manufacturer_reference?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c",
+  "query": "https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/opisto/product?${params}`, {
@@ -155,7 +155,7 @@ POST https://api.piloterr.com/v2/opisto/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c"}
+{"query": "https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018"}
 ```
 </details>
 
@@ -165,15 +165,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "132838597",
-  "url": "https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c",
+  "id": "63617143",
+  "url": "https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018",
   "sold": false,
-  "brand": "MERCEDES",
-  "image": "https://opisto-prod-pic.opisto.s3.eu-west-1.bso.st/6360/po_photo/2026/09/132838597-6e9c3f46-44cd-4f89-ac44-a4a11ae24968-438106_17-09-2026…",
-  "price": 90.14,
-  "title": "Alternador MERCEDES-BENZ CLASE C T-Model (S204) C 300 CDI 4-matic Diésel",
+  "brand": "RENAULT",
+  "image": "https://opisto-prod-opimedia.opisto.s3.eu-west-1.bso.st/Pictures/5853/2022_12/Piece-Alternateur-8200654541-RENAULT-CLIO-4-PHASE-2-34d67c5…",
+  "price": 24.5,
+  "title": "Alternateur RENAULT CLIO 4 PHASE 2 Essence",
   "images": [
-    "https://opisto-prod-pic.opisto.s3.eu-west-1.bso.st/6360/po_photo/2026/09/132838597-6e9c3f46-44cd-4f89-ac44-a4a11ae24968-438106_17-09-2026…"
+    "https://opisto-prod-opimedia.opisto.s3.eu-west-1.bso.st/Pictures/5853/2022_12/Piece-Alternateur-8200654541-RENAULT-CLIO-4-PHASE-2-34d67c5…",
+    "https://opisto-prod-opimedia.opisto.s3.eu-west-1.bso.st/Pictures/5853/2022_12/Piece-Alternateur-8200654541-RENAULT-CLIO-4-PHASE-2-42c2dd1…"
   ],
   "seller": {
     "id": "example",
@@ -181,39 +182,39 @@ Example response from the API reference, abridged — real values depend on the 
     "rating": 0,
     "review_count": 0
   },
-  "premium": false,
+  "premium": true,
   "vehicle": {
-    "vin": "WDD2042921F000000",
-    "fuel": "Diésel",
-    "brand": "MERCEDES",
-    "color": "Gris",
+    "vin": "VF15RSN0A60000000",
+    "fuel": "Essence",
+    "brand": "RENAULT",
+    "color": "Blanc",
     "doors": 5,
-    "model": "CLASSE C 204 PHASE 1 BREAK",
-    "range": "CLASSE C 204",
-    "finish": "CLASE C T-Model (S204)",
-    "gearbox": "No especificada",
-    "mileage": null,
-    "engine_cc": 2987,
-    "color_code": null,
-    "engine_code": "OM 642.832",
-    "horse_power": 231,
-    "gearbox_code": "AUTOMATICO",
-    "first_registration": null
+    "model": "CLIO 4 PHASE 2",
+    "range": "CLIO 4",
+    "finish": "CLIO 4 PHASE 2 1.2i - 16V",
+    "gearbox": "Manuelle",
+    "mileage": 77910,
+    "engine_cc": 1149,
+    "color_code": "369",
+    "engine_code": "D4F_740",
+    "horse_power": 75,
+    "gearbox_code": "JH3_367",
+    "first_registration": "2018-04-12"
   },
-  "category": "Alternador",
+  "category": "Alternateur",
   "currency": "EUR",
   "in_stock": true,
   "quantity": 1,
   "condition": 0,
-  "description": "ALTERNADOR para MERCEDES-BENZ CLASE C T-Model (S204) C 300 CDI 4-matic (204.292) / A6421540402 / 2771145 A6421540402 LP : 90184",
-  "price_ex_vat": 74.5,
-  "shipping_cost": 10.84,
+  "description": null,
+  "price_ex_vat": 22.27,
+  "shipping_cost": 0,
   "warranty_months": 12,
   "compare_at_price": null,
-  "manufacturer_price": null,
+  "manufacturer_price": 607.25,
   "discount_percentage": null,
   "shipping_delay_days": 3,
-  "manufacturer_reference": "A6421540402"
+  "manufacturer_reference": "8200654541"
 }
 ```
 
@@ -221,21 +222,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `sold` | boolean |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `price` | number |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `seller` | object |  |
+| `id` | string | Opisto product id. |
+| `url` | string | Product page URL. |
+| `sold` | boolean | True when Opisto marks the part as sold. |
+| `brand` | string | Brand of the donor vehicle. |
+| `image` | string | First picture URL. |
+| `price` | number | Price to pay in EUR, VAT included. |
+| `title` | string | Title of the part. |
+| `images` | string[] | All picture URLs. |
+| `seller` | object | Seller id, name, rating and review_count. |
 | `seller.id` | string |  |
 | `seller.name` | string |  |
 | `seller.rating` | number |  |
 | `seller.review_count` | integer |  |
-| `premium` | boolean |  |
-| `vehicle` | object |  |
+| `premium` | boolean | True when the listing carries the premium label. |
+| `vehicle` | object | Donor vehicle: brand, range, model, finish, first_registration, mileage, engine_cc, fuel, gearbox, gearbox_code, color, color_code, engine_code, vin, doors, hor |
 | `vehicle.vin` | string |  |
 | `vehicle.fuel` | string |  |
 | `vehicle.brand` | string |  |
@@ -245,11 +246,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `vehicle.range` | string |  |
 | `vehicle.finish` | string |  |
 | `vehicle.gearbox` | string |  |
-| `vehicle.mileage` | null |  |
+| `vehicle.mileage` | integer |  |
 
 ## Opisto Search API
 
-Search Opisto used auto parts by keyword or search URL. Omitting region uses the French storefront. Pass es or it for Spain or Italy.
+Search used car parts on Opisto by keyword, reference or search URL: price, donor vehicle, references, seller and shipping, with pagination.
 
 `GET | POST https://api.piloterr.com/v2/opisto/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -257,10 +258,10 @@ Search Opisto used auto parts by keyword or search URL. Omitting region uses the
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword, or a full Opisto search URL. A product URL returns `400`. A keyword is searched on `region` (default `fr`). A full URL selects its own market and `region` is ignored. URL-encode this value when it contains `?` o… |
-| `page` | number | — | Page number, from 1. Overrides the page already present in the path (`page-2` or `pagina-2`). Omit it to keep the URL page, or to request page 1 for a keyword. |
-| `region` | string | — | Storefront for a keyword: `fr` (default), `es` or `it`. Ignored when `query` is a full URL. Any other value returns `400`. |
-| `return_page_source` | boolean | — | When `true`, returns `{ "result": "<html>" }` instead of the parsed JSON. Default `false`. |
+| `query` | string | ✅ | Keyword, manufacturer reference or full Opisto search URL. A product URL returns 400. |
+| `page` | number | — | Page number from 1. Replaces the page of a search URL. Default: the page of the URL, else 1. |
+| `region` | string | — | Storefront for a keyword: fr (default), es or it. Ignored when query is a URL. Any other value returns 400 with a keyword. |
+| `return_page_source` | boolean | — | When true, returns the raw HTML of the page in result instead of the parsed fields. Default false. |
 
 ### Python example
 
@@ -273,7 +274,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/opisto/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "A6421540402",
+        "query": "alternateur clio",
     },
     timeout=120,
 )
@@ -313,7 +314,7 @@ type OpistoSearch = {
     shipping_delay_days?: number;
   }[];
   pagination?: {
-    next?: unknown;
+    next?: string;
     page?: number;
     per_page?: number;
     total_pages?: number;
@@ -322,7 +323,7 @@ type OpistoSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "A6421540402",
+  "query": "alternateur clio",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/opisto/search?${params}`, {
@@ -343,7 +344,7 @@ POST https://api.piloterr.com/v2/opisto/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "A6421540402"}
+{"query": "alternateur clio"}
 ```
 </details>
 
@@ -355,39 +356,66 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "132838597",
-      "url": "https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c",
-      "brand": "MERCEDES-BENZ",
+      "id": "63617143",
+      "url": "https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018",
+      "brand": "RENAULT",
       "color": null,
-      "image": "https://cdn.opisto.fr/img/s3-v2/6360/po_photo/2026/09/132838597-1e1f79d1-97fb-48b3-9464-6fbd5e787d51-438105_17-09-2026-07-52_s.jpg",
-      "price": 90.14,
-      "title": "Alternador",
+      "image": "https://cdn.opisto.fr/img/opi-media/Pictures/5853/2022_12/Piece-Alternateur-8200654541-RENAULT-CLIO-4-PHASE-2-76c0fee7da98e6ecdae072d003c…",
+      "price": 24.5,
+      "title": "Alternateur",
       "seller": {
         "id": "example",
         "name": "example",
         "rating": 0
       },
       "premium": false,
-      "vehicle": "MERCEDES-BENZ CLASE C T-Model (S204) Diésel 2987 cm³",
+      "vehicle": "RENAULT CLIO 4 PHASE 2 1.2i - 16V Essence 1149 cm³",
       "currency": "EUR",
       "condition": 0,
-      "reference": "A6421540402",
+      "reference": "8200654541",
       "references": [
-        "A6421540402"
+        "8200654541"
       ],
-      "price_ex_vat": 75.33,
-      "shipping_cost": 10.84,
+      "price_ex_vat": 23.18,
+      "shipping_cost": 0,
       "warranty_months": 12,
       "discount_percentage": null,
       "shipping_delay_days": 3
+    },
+    {
+      "id": "78417084",
+      "url": "https://www.opisto.fr/fr/auto/fiche-produit/78417084/alternateur-renault-clio-2-2001",
+      "brand": "RENAULT",
+      "color": null,
+      "image": "https://cdn.opisto.fr/img/opi-media/Pictures/4659/2023_12/Piece-Alternateur-8200660045-RENAULT-CLIO-2-PHASE-2-ab35663cd10c1e7799ba03d390d…",
+      "price": 26.65,
+      "title": "Alternateur",
+      "seller": {
+        "id": "example",
+        "name": "example",
+        "rating": 0
+      },
+      "premium": false,
+      "vehicle": "RENAULT CLIO 2 PHASE 2 1.2i - 8V Essence 1149 cm³",
+      "currency": "EUR",
+      "condition": 0,
+      "reference": "8200660045",
+      "references": [
+        "8200660045"
+      ],
+      "price_ex_vat": 25.14,
+      "shipping_cost": 0,
+      "warranty_months": 12,
+      "discount_percentage": null,
+      "shipping_delay_days": 10
     }
   ],
   "pagination": {
-    "next": null,
+    "next": "https://www.opisto.fr/fr/auto/pieces-occasion/toutes-pieces/toutes-marques/page-2?q=alternateur+clio",
     "page": 1,
-    "per_page": 31,
-    "total_pages": 1,
-    "total_results": 31
+    "per_page": 48,
+    "total_pages": 99,
+    "total_results": 4720
   }
 }
 ```
@@ -396,7 +424,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Parts of the page: id, url, title, brand, vehicle, image, price, price_ex_vat, currency, discount_percentage, condition, warranty_months, color, reference, refe |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].brand` | string |  |
@@ -412,12 +440,12 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].reference` | string |  |
 | `results[].references` | string[] |  |
 | `results[].price_ex_vat` | number |  |
-| `results[].shipping_cost` | number |  |
+| `results[].shipping_cost` | integer |  |
 | `results[].warranty_months` | integer |  |
 | `results[].discount_percentage` | null |  |
 | `results[].shipping_delay_days` | integer |  |
-| `pagination` | object |  |
-| `pagination.next` | null |  |
+| `pagination` | object | page, per_page (parts on this page), total_results, total_pages and next (URL of the next page, null on the last one). |
+| `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | integer |  |
@@ -449,7 +477,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Opisto plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Opisto plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=opisto-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -465,7 +493,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/opisto/product` **100**, `/v2/opisto/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/opisto/product` **100**, `/v2/opisto/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=opisto-scraper) for plans.
 
 ### What data does the Opisto API return?
 
@@ -516,20 +544,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=opisto-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=opisto-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opisto-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opisto-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Opisto is a trademark of its respective owner. This repository is not affiliated with or endorsed by Opisto. Examples are released under the MIT license.</sub>

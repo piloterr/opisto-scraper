@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/opisto/product")
-uri.query = URI.encode_www_form('query' => 'https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c')
+uri.query = URI.encode_www_form('query' => 'https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "A6421540402")
+	params.Set("query", "alternateur clio")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/opisto/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

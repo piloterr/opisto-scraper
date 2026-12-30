@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'A6421540402',
+    'query' => 'alternateur clio',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/opisto/search?' . $params);

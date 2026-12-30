@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.opisto.com/es/auto/ficha-del-producto/132838597/alternador-mercedes-benz-clase-c");
+        String query = "query=" + enc("https://www.opisto.fr/fr/auto/fiche-produit/63617143/alternateur-renault-clio-4-2018");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/opisto/product?" + query))
